@@ -1,3 +1,15 @@
+def determiner_mention(moyenne):
+    if moyenne >= 16:
+        return "Très bien"
+    if moyenne >= 14:
+        return "Bien"
+    if moyenne >= 12:
+        return "Assez bien"
+    if moyenne >= 10:
+        return "Passable"
+    return "Insuffisant"
+
+
 def calculer_moyenne(notes):
     if not notes:
         raise ValueError("La liste des notes est vide")
@@ -9,6 +21,7 @@ def afficher_resultat(nom, notes):
     print("Étudiant :", nom)
     print("Moyenne :", moyenne)
     print("Résultat :", "Admis" if moyenne >= 10 else "Non admis")
+    print("Mention :", determiner_mention(moyenne))
 
 
 def main():
